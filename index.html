@@ -1,155 +1,224 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dusklock</title>
-<meta name="description" content="A private library for your photos and videos. Encrypted on your iPhone, with no account and no subscription.">
-<meta name="claude:search" content="Landing page for Dusklock, an iPhone app that keeps photos and videos encrypted. It has a lock to try, a player that replays named scenes back to back, a short film, what is free and what one payment unlocks, and help. Dark plum and sunset colours over a wall of photos.">
-<meta name="theme-color" content="#24161f"><meta property="og:title" content="Dusklock"><meta property="og:description" content="Your photos and videos. Only yours."><meta property="og:image" content="https://kenthaw.github.io/dusklock/img/share.jpg"><meta property="og:url" content="https://kenthaw.github.io/dusklock/"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A locked library for your photos and videos on iPhone. Mark the bits you love, name them, and watch them all in a row.">
+<meta name="claude:search" content="Landing page for Dusklock, an iPhone app that keeps photos and videos encrypted. The page goes from sunset to night as it scrolls, with small working demos: videos cut into named scenes, a photo turning to static, pop-ups being blocked and a computer connecting. It ends with a receipt of what is free, and help.">
+<meta name="theme-color" content="#ffab7a"><meta property="og:title" content="Dusklock"><meta property="og:description" content="A locked library for your photos and videos on iPhone."><meta property="og:image" content="https://kenthaw.github.io/dusklock/img/share.jpg"><meta property="og:url" content="https://kenthaw.github.io/dusklock/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <style>
-:root{--bg:#24161f;--deep:#170e14;--ink:#fff;--soft:#dccfd6;--sun:#ff9a62;--rose:#f2607a;--edge:max(5vw,20px)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
-body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,video,svg{display:block;max-width:100%;height:auto}
-a{color:inherit}h1,h2,h3,p{margin:0}
-h1,h2{font-weight:300;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(42px,6.4vw,80px)}h2{font-size:clamp(34px,4.6vw,56px)}h3{font-size:20px;font-weight:600;line-height:1.3}
-p{color:var(--soft);max-width:58ch;text-wrap:pretty}
-section{padding:clamp(72px,10vw,136px) var(--edge)}
-.in{max-width:1180px;margin:0 auto}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
-.pill{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:25px;font-weight:600;text-decoration:none}
-.solid{background:#fff;color:#24161f}.line{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:26px;padding:12px var(--edge);background:rgba(36,22,31,.88);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-header a{text-decoration:none;font-size:15px;color:var(--soft);min-height:44px;display:flex;align-items:center}header a:hover{color:#fff}
-header .home{margin-right:auto;gap:10px;font-size:19px;color:#fff}.home svg{width:28px}
-/* First screen */
-.hero{position:relative;overflow:hidden;padding-block:clamp(48px,6vw,88px) 0;isolation:isolate;background:linear-gradient(#24161f,#4a2539 45%,#9c4259 82%,#e2725f)}
-.wall{position:absolute;z-index:-2;inset:-8% -12%;display:grid;grid-template-columns:repeat(8,1fr);gap:1.3vw;align-content:center;transform:rotate(-8deg);transition:opacity .9s}
-.wall img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:1.4vw}
-.hero::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(36,22,31,.92) 22%,rgba(60,28,44,.5) 55%,rgba(120,52,68,.1)),linear-gradient(transparent 70%,rgba(36,22,31,.8))}
-.hero .in{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.hero p{font-size:clamp(18px,1.7vw,22px);margin:22px 0 32px;color:#f3e6ec;max-width:34ch}
-.phone{position:relative;width:min(340px,100%);margin-inline:auto;aspect-ratio:1206/2622;border-radius:52px;background:#0b0709;padding:9px;box-shadow:0 0 0 1.5px #6b555f,0 40px 80px rgba(10,3,8,.55)}
-.phone>div{position:relative;height:100%;border-radius:44px;overflow:hidden}
-.phone img{width:100%;height:100%;object-fit:cover}
-.phone>div::after{content:"";position:absolute;top:1.6%;left:50%;width:30%;height:4.3%;transform:translateX(-50%);border-radius:30px;background:#000}
-.hero .phone{margin-bottom:-90px}
-.phone .top{position:absolute;inset:0;opacity:0;transition:opacity .45s}
-.shut .top{opacity:1}.shut .wall{opacity:.05}
-/* Scenes */
-.scenes{background:var(--deep)}
-.head{display:grid;grid-template-columns:1.1fr .9fr;gap:24px 60px;align-items:end;margin-bottom:40px}
-.stage{position:relative;aspect-ratio:16/8.2;border-radius:28px;overflow:hidden;background:#000}
-.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
-.stage>img.on{opacity:1}.go .stage>img.on{animation:pan 5s linear both}
-@keyframes pan{from{transform:scale(1.02)}to{transform:scale(1.12) translateX(-1.6%)}}
-.stage::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(12,5,10,.88))}
-.ctl{position:absolute;z-index:1;inset:auto clamp(16px,3vw,36px) clamp(16px,3vw,30px);display:grid;grid-template-columns:auto 1fr;gap:16px 20px;align-items:center}
-.ctl b{display:block;font-size:clamp(22px,3vw,34px);font-weight:300;letter-spacing:-.02em;line-height:1.15}.ctl span{font-size:15px;color:#eee1e7;font-variant-numeric:tabular-nums}
-#play{width:60px;height:60px;border-radius:50%;background:#fff;color:#24161f;display:grid;place-items:center}#play svg{width:26px}
-.bar{grid-column:1/-1;position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.3)}
-.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:3px;background:#fff}
-.bar u{position:absolute;top:-5px;width:5px;height:16px;border-radius:3px;background:#fff;opacity:.65;transform:translateX(-50%)}.bar u.hit{background:var(--sun);opacity:1;height:22px;top:-8px}
-.names{margin-top:20px}.names button{min-height:48px;padding:0 20px;border-radius:24px;background:rgba(255,255,255,.09)}.names button[aria-pressed=true]{background:#fff;color:#24161f;font-weight:600}
-.names small{font-size:15px;opacity:.7;margin-left:6px}
-.note{font-size:15px;margin-top:16px}
-/* Halves */
-.half{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
-.half p{margin-top:20px}.half ul{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:20px}.half li p{margin-top:2px}
-.film{width:min(360px,100%);margin:auto;border-radius:36px;aspect-ratio:886/1920;background:#000;box-shadow:0 40px 90px rgba(10,3,8,.5)}
-.web{background:linear-gradient(160deg,#17403f,#122a31 60%,#14202b);overflow:hidden}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two .phone{width:100%;border-radius:clamp(26px,3.6vw,42px);padding:6px}.two .phone>div{border-radius:clamp(21px,3.2vw,37px)}.two .phone:last-child{transform:translateY(48px)}
-.mac{padding-bottom:0;background:linear-gradient(#3a2230,#5a3040);overflow:hidden}
-.mac .win{margin:52px auto 0;max-width:1000px;border-radius:18px 18px 0 0;overflow:hidden;background:#2b1f26;box-shadow:0 -10px 80px rgba(10,3,8,.45)}
-.win div{display:flex;gap:8px;padding:14px 16px}.win i{width:12px;height:12px;border-radius:50%;background:#7a626d}
-.win img{width:100%}
-/* Price */
-.pay{background:linear-gradient(170deg,#ff9f66,#f7806f 60%,#f2707a);color:#2a121d}.pay p,.pay li{color:#3b1826}
-.pay .half{align-items:start;margin-top:48px}.pay ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:0}.pay li{padding:12px 0;border-top:1px solid rgba(42,18,29,.25);font-size:18px}.pay h3{font-size:26px;font-weight:400}
-.pay .big{font-size:20px;margin-top:20px}
+:root{--ink:#2b0f24;--peach:#ffab7a;--rose:#f98a92;--lilac:#c3aef2;--blue:#3f55c4;--indigo:#272766;--night:#11102b;--edge:max(5vw,20px);--round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}html{background:var(--night)}
+body{margin:0;color-scheme:light;background:var(--night);color:var(--ink);font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+h1,h2{font-family:var(--round);font-weight:800;letter-spacing:-.035em;line-height:.96;text-wrap:balance}
+h1{font-size:clamp(50px,9.4vw,146px)}h2{font-size:clamp(40px,6.4vw,92px)}h3{font:700 20px/1.25 var(--round)}
+p{max-width:52ch;text-wrap:pretty}
+button{font:700 17px/1 var(--round);color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section{position:relative;padding:clamp(80px,11vw,170px) var(--edge)}
+.in{max-width:1240px;margin:0 auto}.big{font-size:clamp(20px,1.9vw,25px);line-height:1.4}
+.pill{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:27px;background:var(--ink);color:#fff;font:700 18px/1 var(--round);text-decoration:none}
+/* The sea between two skies */
+.sea{position:absolute;z-index:1;left:0;right:0;bottom:-1px;height:22px;overflow:hidden}
+.sea::before{content:"";position:absolute;inset:0 -120px 0 0;background:var(--next);-webkit-mask:var(--w) 0 0/120px 22px repeat-x;mask:var(--w) 0 0/120px 22px repeat-x;--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22' preserveAspectRatio='none'%3E%3Cpath d='M0 12C20 12 25 2 45 2S75 14 90 14s20-2 30-2V22H0Z'/%3E%3C/svg%3E");animation:drift 7s linear infinite}
+@keyframes drift{to{transform:translateX(-120px)}}
+/* Sunset */
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;gap:24px;align-items:center;padding:20px var(--edge);font:700 17px var(--round)}
+header a{text-decoration:none;min-height:44px;display:flex;align-items:center}header a:first-child{margin-right:auto;font-size:22px}header a:not(:first-child):hover{text-decoration:underline;text-underline-offset:5px}
+.hero{background:var(--peach);padding-block:104px 0;--sun:min(47vw,680px)}
+.hero h1{position:relative;z-index:1}
+.sky{display:grid;grid-template-columns:1fr var(--sun);gap:40px;margin-top:clamp(12px,2vw,30px)}
+.sky .say{align-self:end;padding-bottom:clamp(28px,4vw,56px)}.say p{margin-bottom:26px;max-width:26ch}
+.up{overflow:hidden;height:calc(var(--sun)/2);margin-bottom:9px;align-self:end}
+.half{position:relative;width:var(--sun);height:calc(var(--sun)/2);overflow:hidden;background:#d9566e}
+.half img{position:absolute;left:0;width:var(--sun);height:var(--sun);max-width:none;animation:turn 25s infinite;opacity:0}.half img:nth-child(1){opacity:1}
+.half img:nth-child(2){animation-delay:5s}.half img:nth-child(3){animation-delay:10s}.half img:nth-child(4){animation-delay:15s}.half img:nth-child(5){animation-delay:20s}
+.half img:nth-child(1){animation:none}
+@keyframes turn{0%{opacity:0}4%,20%{opacity:1}25%,100%{opacity:0}}
+.up .half{-webkit-mask:radial-gradient(farthest-side at 50% 100%,#0000 58%,#000 58.4%,#000 99.6%,#0000);mask:radial-gradient(farthest-side at 50% 100%,#0000 58%,#000 58.4%,#000 99.6%,#0000);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;clip-path:inset(0 1px);animation:rise 1.5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{transform:translateY(101%)}}
+.down{-webkit-mask:radial-gradient(farthest-side at 50% 0,#000 99.6%,#0000);mask:radial-gradient(farthest-side at 50% 0,#000 99.6%,#0000)}.down img{bottom:0}
+.scenes{background:var(--rose);padding-top:9px;--sun:min(47vw,680px)}
+.sink{display:grid;grid-template-columns:1fr var(--sun);gap:40px}.sink>div:first-child{padding-top:clamp(40px,6vw,100px)}.sink .big{margin-top:24px;max-width:34ch}
+/* Film strips */
+.cut{position:relative;margin-top:clamp(48px,6vw,80px)}
+.names{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}.names button{min-height:52px;padding:0 22px;border-radius:26px;background:rgba(43,15,36,.13)}.names button[aria-pressed=true]{background:var(--ink);color:#fff}
+.strip{display:grid;grid-template-columns:8.5em repeat(10,1fr);gap:3px;align-items:center;margin-bottom:8px}
+.strip span{font:700 16px/1.2 var(--round)}.strip i{aspect-ratio:4/3;background-size:190%;transition:opacity .4s,transform .4s;opacity:.42;border-radius:4px}
+.strip i.m{opacity:1;box-shadow:0 0 0 3px var(--ink);transform:scale(1.1);z-index:1}
+.reel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:34px;padding:10px;border-radius:26px;background:var(--ink)}
+.shot{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#4a2340}.shot b{position:absolute;inset:0;background-size:150%;background-position:40% 50%;transition:transform .3s}
+.shot.on b{animation:zoom 2.6s linear}@keyframes zoom{to{transform:scale(1.14) translateX(-2%)}}
+.shot em{position:absolute;left:14px;bottom:14px;font:700 16px var(--round);color:#fff;text-shadow:0 1px 8px #000a}.shot u{position:absolute;inset:auto 0 0;height:6px;background:#fff;transform:scaleX(0);transform-origin:0 0}.shot.on u{animation:fill 2.6s linear}@keyframes fill{to{transform:scaleX(1)}}
+.fly{position:absolute;z-index:4;border-radius:18px;background-size:190%;pointer-events:none}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 48px;margin-top:clamp(44px,5vw,72px)}.facts p{margin-top:5px}
+/* Static */
+.safe{background:var(--lilac)}.safe h2{max-width:11ch}
+.static{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,5vw,80px);align-items:center;margin-top:48px}
+.photo{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:1;transform:rotate(-1.6deg)}
+.photo img,.photo canvas{position:absolute;inset:0;width:100%;height:100%}.photo canvas{image-rendering:pixelated}
+.photo div{position:absolute;z-index:1;inset:0 auto 0 0;width:5px;margin-left:-2px;background:#fff}
+.photo input{position:absolute;z-index:2;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.photo:focus-within{outline:4px solid var(--ink);outline-offset:4px}
+.photo span{position:absolute;z-index:1;top:18px;padding:9px 14px;border-radius:20px;background:var(--ink);color:#fff;font:700 15px/1 var(--round);pointer-events:none}.photo .l{left:18px}.photo .r{right:18px}
+.list{display:grid;gap:22px}.list p{margin-top:3px}
+/* Save Space */
+.space{background:var(--blue);color:#fff}
+.lift{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:clamp(60px,8vw,110px) 0 22px}
+.lift div{position:relative;aspect-ratio:1}.lift img{position:absolute;inset:0;border-radius:14px}
+.lift .go{transition:transform 1.1s cubic-bezier(.5,0,.4,1),opacity 1.1s;transition-delay:calc(var(--i)*70ms)}
+.lift svg{position:absolute;z-index:1;right:8px;bottom:8px;width:26px;fill:#fff;opacity:0;transition:opacity .4s;transition-delay:calc(var(--i)*70ms + .3s);filter:drop-shadow(0 1px 3px #0008)}
+.off .go{transform:translateY(-230px) scale(.45);opacity:0}.off .lift svg{opacity:1}.off .lift .keep{opacity:.8}
+.meter{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.meter span{flex:1 1 260px;height:26px;border-radius:13px;background:rgba(255,255,255,.2);overflow:hidden}.meter span::before{content:"";display:block;height:100%;background:#ffab7a;transform:translateX(-7%);transition:transform 1.5s cubic-bezier(.5,0,.2,1);border-radius:13px}.off .meter span::before{transform:translateX(-84%)}
+.meter button{min-height:54px;padding:0 26px;border-radius:27px;background:#fff;color:var(--ink)}
+.small{font-size:16px;margin-top:12px;opacity:.9}
+/* Browser */
+.web{background:var(--indigo);color:#fff}.side{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.phone{position:relative;width:min(350px,78vw);margin:auto;aspect-ratio:1206/2622;border-radius:54px;background:#05040f;padding:10px;box-shadow:0 0 0 2px #6d6b9f}.phone>.isle{position:relative;height:100%;border-radius:44px;overflow:hidden}.phone img{width:100%;height:100%;object-fit:cover}
+.isle::after{content:"";position:absolute;top:1.6%;left:50%;width:30%;height:4.3%;transform:translateX(-50%);border-radius:30px;background:#000}
+.pop{position:absolute;z-index:2;width:250px;padding:16px 18px;border-radius:14px;background:#fff36b;color:#1d1330;font:800 19px/1.2 var(--round);box-shadow:0 12px 0 #0004}
+.pop small{display:block;font:600 15px/1.3 var(--round);margin-top:4px}
+.count{display:flex;gap:18px;align-items:center;margin-top:30px}.count b{font:800 76px/1 var(--round);font-variant-numeric:tabular-nums;min-width:1.1em}.count button{min-height:52px;padding:0 24px;border-radius:26px;background:#fff36b;color:#1d1330}
+.side .list{margin-top:34px}.side .big{margin-top:22px}
+/* Computer */
+.mac{background:var(--night);color:#f1eefc}.mac h2{max-width:13ch}
+.pair{position:relative;margin-top:56px;padding-right:9%}
+.win{border-radius:18px;overflow:hidden;background:#2c2749}.win>div:first-child{display:flex;gap:8px;padding:14px 16px}.win i{width:12px;height:12px;border-radius:50%;background:#6a6394}
+.face{position:relative;aspect-ratio:16/10;overflow:hidden}.face img{position:absolute;width:100%}
+.ask{position:absolute;z-index:1;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:#4a3049;transition:clip-path .9s cubic-bezier(.6,0,.2,1);clip-path:circle(0 at 84% 76%)}
+.ask b{font:800 clamp(40px,8vw,104px)/1 var(--round);letter-spacing:.02em}.wait .ask{clip-path:circle(140% at 84% 76%)}
+.hand{position:absolute;z-index:2;right:0;bottom:-54px;width:min(270px,34%);padding:26px 22px 20px;border-radius:32px;background:#5c3d56;box-shadow:0 0 0 8px #05040f,0 0 0 10px #6d6b9f}
+.hand b{display:block;margin:10px 0 16px;font:800 34px/1 var(--round)}.hand button{width:100%;min-height:52px;border-radius:26px;background:#fff;color:var(--ink)}
+.mac .facts{margin-top:120px}
+.show{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;align-items:start;margin-top:clamp(80px,10vw,140px)}.show p{margin-top:8px}.show h2{font-size:clamp(36px,4.6vw,64px)}.show h3{font-size:26px}
+.film{display:grid;grid-template-columns:min(330px,78vw) 1fr;gap:clamp(36px,6vw,100px);align-items:end;margin-top:clamp(90px,10vw,150px)}.film video{border-radius:34px;aspect-ratio:886/1920;width:100%;background:#000}
+/* Index */
+.all{background:var(--peach)}.cols{columns:4 230px;column-gap:44px;margin-top:52px}.cols div{break-inside:avoid;margin-bottom:38px}.cols h3{font-size:24px;margin-bottom:8px}.cols li{padding:5px 0;line-height:1.35}
+/* Receipt */
+.pay{background:var(--rose);overflow:hidden}.pay .side{align-items:start}
+.slip{width:min(470px,100%);margin:0 auto;padding:36px 30px 60px;background:#fff;font:16px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;transform:rotate(1.8deg);clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),97.5% 100%,95% calc(100% - 14px),92.5% 100%,90% calc(100% - 14px),87.5% 100%,85% calc(100% - 14px),82.5% 100%,80% calc(100% - 14px),77.5% 100%,75% calc(100% - 14px),72.5% 100%,70% calc(100% - 14px),67.5% 100%,65% calc(100% - 14px),62.5% 100%,60% calc(100% - 14px),57.5% 100%,55% calc(100% - 14px),52.5% 100%,50% calc(100% - 14px),47.5% 100%,45% calc(100% - 14px),42.5% 100%,40% calc(100% - 14px),37.5% 100%,35% calc(100% - 14px),32.5% 100%,30% calc(100% - 14px),27.5% 100%,25% calc(100% - 14px),22.5% 100%,20% calc(100% - 14px),17.5% 100%,15% calc(100% - 14px),12.5% 100%,10% calc(100% - 14px),7.5% 100%,5% calc(100% - 14px),2.5% 100%,0% calc(100% - 14px))}
+.slip h3{font:800 26px var(--round);text-align:center}.slip h4{margin:24px 0 6px;padding-top:16px;border-top:2px dashed #2b0f2455;font-size:16px}.slip li{display:flex;justify-content:space-between;gap:16px;padding:3px 0}.slip li b{flex:none}
+.slip>p{text-align:center;margin:24px auto 0;padding-top:16px;border-top:2px dashed #2b0f2455}
 /* Help */
-details{border-top:1px solid rgba(255,255,255,.16)}details:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-size:19px}summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:10px;height:10px;margin:6px 6px 0;border:solid var(--sun);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}details[open] summary::after{transform:translateY(5px) rotate(225deg)}
-details p{padding-bottom:22px}
-.help{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px 72px}.help p{overflow-wrap:anywhere}.help>div>p{margin-top:18px}
-footer{background:var(--deep);padding:40px var(--edge) max(40px,env(safe-area-inset-bottom))}footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;font-size:15px;color:var(--soft)}footer a{min-height:44px;display:flex;align-items:center}footer span{margin-right:auto}
-@media(max-width:820px){
-.hero .in,.head,.half,.help{grid-template-columns:minmax(0,1fr)}
-.hero::before{background:linear-gradient(rgba(36,22,31,.9) 34%,rgba(70,32,48,.25) 62%,rgba(36,22,31,.6))}
-.wall{grid-template-columns:repeat(5,1fr);inset:0 -30%;gap:12px}.wall img{border-radius:14px}
-.hero .phone{width:min(290px,78vw);margin-bottom:-110px}
-.stage{aspect-ratio:4/4.6;border-radius:22px}.half .last{order:2}
-header{gap:20px}header .opt{display:none}
+.help{background:var(--night);color:#f1eefc}.help .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px 72px}.help p{margin-top:16px;overflow-wrap:anywhere}
+details{border-top:2px solid #3b3870}details:last-child{border-bottom:2px solid #3b3870}summary{cursor:pointer;padding:18px 0;font:700 20px/1.3 var(--round)}summary::marker{color:var(--peach)}details p{margin:0 0 20px}
+footer{background:var(--night);color:#c9c5e6;padding:0 var(--edge) max(32px,env(safe-area-inset-bottom));font-size:16px}footer .in{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}footer p{margin-right:auto}footer a{min-height:44px;display:flex;align-items:center}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){h2{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 28%}@keyframes lift{from{transform:translateY(70px) rotate(1.5deg)}}}}
+@media(max-width:860px){
+.sky,.sink,.static,.side,.show,.film,.help .in{grid-template-columns:minmax(0,1fr)}
+.hero,.scenes{--sun:min(90vw,560px)}.sky .say{padding:0}.sky{gap:34px}.up,.down{margin-inline:auto}.sink .down{order:-1}.sink>div:first-child{padding-top:10px}
+.facts{grid-template-columns:1fr 1fr;gap:28px 24px}
+.strip{grid-template-columns:repeat(10,1fr);gap:2px;margin-bottom:12px}.strip span{grid-column:1/-1}.strip i{aspect-ratio:3/4;background-size:auto 130%}
+.reel{padding:7px;gap:5px;border-radius:20px}.shot{aspect-ratio:3/4;border-radius:14px}.shot b{background-size:auto 115%}.shot em{left:9px;bottom:12px;font-size:15px}
+.lift{grid-template-columns:repeat(4,1fr)}
+.pair{padding:0 0 150px}.face{aspect-ratio:4/3.4}.face img{width:135%;max-width:none}.hand{width:230px;bottom:0;right:8px}.mac .facts{margin-top:50px}.ask{padding-bottom:40px}
+.film video{max-width:330px}header{gap:18px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:480px){.facts{grid-template-columns:1fr}.slip{padding-inline:20px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}}
 </style></head>
 <body>
-<header><a class="home" href="#top"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#ff9a62" d="M0 28a30 30 0 0 1 60 0H50a20 20 0 0 0-40 0Z"/><path fill="#f2607a" d="M0 32h60a30 30 0 0 1-60 0Z"/></svg>Dusklock</a><a class="opt" href="#scenes">Scenes</a><a class="opt" href="#browser">Browser</a><a href="#price">Price</a><a href="#help">Help</a></header>
+<header><a href="#top">Dusklock</a><a href="#all">Features</a><a href="#price">Price</a><a href="#help">Help</a></header>
 <main id="top">
-<section class="hero" id="hero"><div class="wall" id="wall" aria-hidden="true"></div><div class="in">
-<div><h1>Your photos and videos. Only yours.</h1><p>A private library for iPhone. Encrypted, with no account, no ads and no subscription.</p><div class="row"><span class="pill solid">Coming soon to the App Store</span><button class="pill line" id="lock" aria-pressed="false">Try the lock</button></div></div>
-<div class="phone"><div><img src="img/library.webp" alt="The library in Dusklock: a grid of photos and videos" width="640" height="1391"><img class="top" src="img/lock.webp" alt="" width="640" height="1391"></div></div>
-</div></section>
+<section class="hero"><div class="in"><h1>You’ll want to see that bit again</h1>
+<div class="sky"><div class="say"><p class="big">Dusklock is a locked library for the photos and videos on your iPhone. Mark the bits you love, name them, and watch them all in a row.</p><span class="pill">Coming soon to the App Store</span></div>
+<div class="up"><div id="sun"><div class="half" data-sun></div></div></div></div></div></section>
 
-<section class="scenes" id="scenes"><div class="in" id="demo">
-<div class="head"><h2>Every moment you love, played back to back</h2><p>The best part is in there somewhere. Mark it once, give it a name, and Dusklock plays every moment with that name, from all your videos. Pick a name to see it.</p></div>
-<div class="stage" id="stage"><div class="ctl"><button id="play" aria-label="Play"></button><div aria-live="polite"><b id="what"></b><span id="where"></span></div><div class="bar" id="bar"></div></div></div>
-<div class="row names" id="names"></div>
-<p class="note">A small demo with sample pictures. In the app these are your own videos.</p>
-</div></section>
+<section class="scenes" id="scenes"><div class="in"><div class="sink"><div><h2>Cut to the good bits</h2><p class="big">You have hours of video and about four minutes you’d really watch again. Give those moments a name. Dusklock finds every one, in every video, and plays them back to back.</p></div><div class="half down" data-sun></div></div>
+<div class="cut" id="cut"><div class="names" id="names"></div><div id="strips"></div><div class="reel" id="reel" aria-live="off"></div></div>
+<p class="small">Sample pictures, standing in for your videos.</p>
+<div class="facts"><div><h3>Keep just that part</h3><p>Hold a scene to save it as a clip of its own. The full video stays as it was.</p></div><div><h3>Stop halfway</h3><p>It starts from there next time, and the thumbnail shows how far you got.</p></div><div><h3>Watch it over other apps</h3><p>The video floats in its own small window while Dusklock locks behind it.</p></div><div><h3>Loop it, slow it down</h3><p>Change the speed, turn it sideways, or run a scene round and round.</p></div><div><h3>Drag to look</h3><p>A small picture follows your finger along the timeline, so you land where you meant to.</p></div><div><h3>Shuffle everything</h3><p>Or let a random scene greet you each time you open the Scenes tab.</p></div></div>
+</div><div class="sea" style="--next:var(--lilac)"></div></section>
 
-<section><div class="in half">
-<div class="last"><video class="film" src="film.mp4" poster="img/film.webp" controls playsinline preload="none" aria-label="A 30 second film of Dusklock, with music"></video></div>
-<div><h2>Locked the moment you leave</h2><p>Dusklock opens with Face ID, Touch ID or a passcode of its own, and hides itself in the app switcher.</p>
-<ul><li><h3>Encrypted, all of it</h3><p>Every photo, video and thumbnail.</p></li><li><h3>We never see what you keep</h3><p>It never comes to us. There's no account to make and nothing tracks you.</p></li><li><h3>A copy only you can open</h3><p>Keep one in your own iCloud or a folder you choose. It's encrypted before it leaves, and opens with your recovery code.</p></li><li><h3>Room for more</h3><p>Save Space moves full videos to your iCloud and plays them from there.</p></li></ul></div>
-</div></section>
+<section class="safe"><div class="in"><h2>To anyone else, it’s static</h2>
+<div class="static"><div class="photo" id="photo"><img src="img/w-dog-sea.webp" alt="A dog running out of the sea" width="1000" height="1000"><canvas id="noise" width="200" height="200"></canvas><div id="edge"></div><span class="l">You</span><span class="r">Anyone else</span><input id="mix" type="range" min="0" max="100" value="55" aria-label="Slide between the photo and its encrypted file"></div>
+<div class="list"><p class="big">Every photo, video and thumbnail is encrypted on your iPhone. Drag across the picture to see the difference.</p>
+<div><h3>A passcode of its own</h3><p>Knowing your iPhone’s passcode isn’t enough. Five wrong tries and it makes them wait, up to an hour.</p></div><div><h3>It notices new faces</h3><p>With its own passcode on, Face ID stops working here if someone adds a face to your iPhone.</p></div><div><h3>Locks when you look away</h3><p>Switch apps and it’s shut. The app switcher shows a lock, not your pictures.</p></div><div><h3>We can’t open it either</h3><p>There’s no account and nothing is sent to us. Keep your recovery code safe: without it or your passcode, nobody gets in.</p></div></div></div>
+</div><div class="sea" style="--next:var(--blue)"></div></section>
 
-<section class="web" id="browser"><div class="in half">
-<div><h2>A private browser, behind the same lock</h2><p>Your tabs, history and sign-ins are encrypted too. It blocks ads, pop-ups and pages that try to send you somewhere else.</p>
-<ul><li><h3>Watch Later</h3><p>Keep a page for tonight without leaving it open.</p></li><li><h3>Your choice of search engine</h3><p>With bookmarks and tabs, like any good browser.</p></li></ul></div>
-<div class="two"><div class="phone"><div><img loading="lazy" src="img/browser.webp" alt="The browser's start page, with bookmarks and Watch Later"></div></div><div class="phone"><div><img loading="lazy" src="img/page.webp" alt="A page open in the browser"></div></div></div>
-</div></section>
+<section class="space" id="space"><div class="in"><h2>iPhone full? Send the videos up</h2><p class="big" style="margin-top:24px">Save Space moves full videos to your own iCloud, encrypted before they leave. You still see them all, and they play from there.</p>
+<div class="lift" id="lift"></div><div class="meter"><span aria-hidden="true"></span><button id="move" aria-pressed="false">Save Space</button></div><p class="small" id="said" aria-live="polite">Eight videos, all on the iPhone.</p>
+<div class="facts"><div><h3>Starts quickly</h3><p>The first seconds of each video stay on your iPhone, and so does what you’ve watched lately.</p></div><div><h3>Checked before it goes</h3><p>A video leaves only after its copy has been read back and compared.</p></div><div><h3>No iCloud? Use a folder</h3><p>Keep a copy on a USB drive or anywhere in Files. You can have both, with one recovery code.</p></div></div>
+</div><div class="sea" style="--next:var(--indigo)"></div></section>
 
-<section class="mac"><div class="in"><div class="head" style="margin:0"><h2>Open it on your computer</h2><p>See your library in any browser on a Mac or Windows computer on your Wi-Fi. There's nothing to install, and it opens only after you allow it on your iPhone.</p></div>
-<div class="win"><div aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="img/computer.webp" alt="The Dusklock library open in a computer's browser" width="1400" height="1050"></div></div></section>
+<section class="web" id="browser"><div class="in side"><div><h2>A browser that swats pop-ups</h2><p class="big">It lives behind the same lock. History, tabs and sign-ins are encrypted along with everything else.</p>
+<div class="count"><b id="n" aria-live="polite">0</b><span>pop-ups<br>swatted</span><button id="more">Send a pop-up</button></div>
+<div class="list"><div><h3>Hide anything on a page</h3><p>Tap a banner that annoys you and it’s gone, on that site, for good.</p></div><div><h3>Watch Later</h3><p>Keep the link for tonight and close the tab.</p></div><div><h3>What you type stays put</h3><p>Suggestions come from your own bookmarks and history. Nothing reaches a search engine until you press Go.</p></div></div></div>
+<div class="phone" id="phone"><div class="isle"><img src="img/page.webp" alt="A page about the northern lights, open in Dusklock’s browser" width="640" height="1391"></div></div></div>
+<div class="sea" style="--next:var(--night)"></div></section>
 
-<section class="pay" id="price"><div class="in"><h2>Pay once. Keep it for good.</h2><p class="big">Try everything free for 14 days. Nothing is charged when it ends, and there's no subscription.</p>
-<div class="half"><div><h3>Always free</h3><ul><li>Adding and viewing photos and videos</li><li>Albums, favourites and search</li><li>The lock and its passcode</li><li>The private browser</li><li>Copies to a folder, and restoring</li><li>Moving files to and from a computer</li></ul></div>
-<div><h3>With the unlock</h3><ul><li>Making scenes</li><li>The iCloud copy and Save Space</li><li>Playing and organising on a computer</li><li>Sharing an album with someone nearby</li><li>Grouping pictures by face, on your iPhone</li><li>Finding duplicates, and sending locked files</li></ul></div></div></div></section>
+<section class="mac"><div class="in"><h2>Open it on a real screen</h2><p class="big" style="margin-top:24px">Type the address into any browser on a Mac or Windows computer. If both show the same number, allow it. There’s nothing to install.</p>
+<div class="pair" id="pair"><div class="win"><div aria-hidden="true"><i></i><i></i><i></i></div><div class="face"><img src="img/computer.webp" alt="A Dusklock library open in a computer’s browser" width="1400" height="1050"><div class="ask"><span>Check your iPhone for this number</span><b>923 698</b></div></div></div>
+<div class="hand"><h3>Same number?</h3><b>923 698</b><button id="allow">Allow</button></div></div>
+<div class="facts"><div><h3>Drag things in</h3><p>Drop photos, videos or whole folders onto the page, or straight onto an album.</p></div><div><h3>Sort with a mouse</h3><p>Tick a hundred at once, make albums, rename them and pick covers.</p></div><div><h3>Ends when you say</h3><p>Close the page on your iPhone and the computer loses it at once. Nothing can be deleted from there.</p></div></div>
+<div class="show"><h2>Show an album, not your whole phone</h2><div><h3>Share Nearby</h3><p>A friend scans a code and sees that album on their own phone, over the same Wi-Fi. Saving is off unless you allow it. Press Stop and it’s gone from their screen.</p></div><div><h3>Send Locked</h3><p>Turn a few photos into one locked file. Send it by any app, and tell them the code another way. Opening it is free.</p></div></div>
+<div class="film"><video src="film.mp4" poster="img/film.webp" controls playsinline preload="none" aria-label="A 30 second film of Dusklock, with music"></video><div><h2>All of it, in thirty seconds</h2><p class="big" style="margin-top:22px">Real screens from the app. Turn the sound on.</p></div></div>
+</div><div class="sea" style="--next:var(--peach)"></div></section>
 
-<section id="help"><div class="in help"><div><h2>Need help?</h2><p>Write to <a href="mailto:savewisethinktwice@gmail.com">savewisethinktwice@gmail.com</a> and say what you did and what happened. Please don't send your recovery code or passcode: nobody needs them to help you.</p></div><div><details><summary>I forgot my passcode</summary><p>On the locked page, use your recovery code. Without the passcode or the code, nobody can open Dusklock, and that includes us.</p></details>
+<section class="all" id="all"><div class="in"><h2>Everything else it does</h2><div class="cols" id="cols">
+<div><h3>Getting things in</h3><ul><li>From Photos, then clear the originals</li><li>From Files, iCloud Drive or a USB drive</li><li>From another app’s Share button</li><li>Straight from the camera, never touching your photo library</li></ul></div>
+<div><h3>Finding them</h3><ul><li>Search by album, month or year</li><li>Sort by newest, longest or largest</li><li>Filter photos, videos and favourites</li><li>See what isn’t in an album yet</li></ul></div>
+<div><h3>Albums</h3><ul><li>One photo can be in several</li><li>Tiles take the shape of their cover</li><li>Play any album as a slideshow</li><li>Favourites are gathered for you</li></ul></div>
+<div><h3>People</h3><ul><li>Groups pictures by face</li><li>Works on your iPhone only</li><li>Off until you turn it on</li><li>Put a wrong match right with a tap</li></ul></div>
+<div><h3>Find Duplicates</h3><ul><li>Spots the same picture in another size</li><li>Shows both and picks the better one</li><li>Albums, scenes and hearts move across</li></ul></div>
+<div><h3>Second chances</h3><ul><li>Recently Deleted keeps things 30 days</li><li>Recovered items go back to their albums</li><li>Undo when you delete a scene</li></ul></div>
+<div><h3>Your copy</h3><ul><li>Uploads while Dusklock is open, and for a while after</li><li>Check This Copy reads it all back</li><li>Restoring is always free</li></ul></div>
+<div><h3>The browser</h3><ul><li>Tabs, bookmarks and history</li><li>Find on page, text size, desktop site</li><li>DuckDuckGo, Google, Bing or Brave</li><li>Choose which buttons the bar has</li></ul></div>
+<div><h3>The look</h3><ul><li>Pick the two colours behind everything</li><li>Fits iPhone Duo, open or closed</li><li>Follows your text size</li></ul></div>
+</div></div><div class="sea" style="--next:var(--rose)"></div></section>
+
+<section class="pay" id="price"><div class="in side"><div><h2>Pay once, or don’t</h2><p class="big">Have everything for 14 days. When they end, nothing is charged and nothing you saved is taken away. You keep the free half, or pay once for the rest.</p><p class="big">The price is on the App Store, in your own currency.</p></div>
+<div class="slip"><h3>Dusklock</h3><h4>Free, always</h4><ul><li>Photos and videos<b>0.00</b></li><li>Albums and search<b>0.00</b></li><li>The lock<b>0.00</b></li><li>Playing your scenes<b>0.00</b></li><li>The browser<b>0.00</b></li><li>A copy in a folder<b>0.00</b></li><li>Moving files to a computer<b>0.00</b></li></ul>
+<h4>One payment</h4><ul><li>Making scenes</li><li>iCloud copy and Save Space</li><li>Playing and sorting on a computer</li><li>Share Nearby and Send Locked</li><li>People</li><li>Find Duplicates</li></ul>
+<h4>Subscription</h4><ul><li>There isn’t one<b>none</b></li></ul><p>Thank you. Mind the recovery code.</p></div></div></section>
+
+<section class="help" id="help"><div class="in"><div><h2>Need help?</h2><p>Write to <a href="mailto:savewisethinktwice@gmail.com">savewisethinktwice@gmail.com</a> and say what you did and what happened. Please don’t send your recovery code or passcode: nobody needs them to help you.</p></div><div><details><summary>I forgot my passcode</summary><p>On the locked page, use your recovery code. Without the passcode or the code, nobody can open Dusklock, and that includes us.</p></details>
 <details><summary>I have a new iPhone</summary><p>Install Dusklock, tap <b>I have a copy already</b> in Keep It Safe, choose where your copy is and enter your recovery code. Without a copy, move your things over from the old iPhone with Open on Computer, before you erase it.</p></details>
 <details><summary>I deleted the app</summary><p>What was in it is gone from the iPhone. If you had turned on a copy in Keep It Safe, install Dusklock again and restore it with your recovery code.</p></details>
-<details><summary>I bought the unlock and it isn't there</summary><p>Open <b>Settings</b>, then the unlock, and tap <b>Restore Purchase</b>. Use the same Apple Account you bought it with. For refunds, go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></details></div></div></section>
+<details><summary>I bought the unlock and it isn’t there</summary><p>Open <b>Settings</b>, then the unlock, and tap <b>Restore Purchase</b>. Use the same Apple Account you bought it with. For refunds, go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></details></div></div></section>
 </main>
-<footer><div class="in"><span>© 2026 Dusklock</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#help">Help</a></div></footer>
+<footer><div class="in"><p>© 2026 Dusklock. Sun’s down.</p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></footer>
 <script>{
-const $=i=>document.getElementById(i),
-pics='alpine-lake pink-sunset puppy skyline dog-sea cat pancakes coffee blossom balloon dusk-beach road purple-wave tent northern-lights forest-lake'.split(' ');
-$('wall').innerHTML=Array.from({length:48},(_,i)=>`<img src="img/s-${pics[(i*[7,3,11][i>>4]+(i>>4)*5)%16]}.webp" alt="">`).join('');
-$('lock').onclick=()=>{const on=$('hero').classList.toggle('shut');$('lock').textContent=on?'Unlock':'Try the lock';$('lock').setAttribute('aria-pressed',on)};
-// Each video is 20 seconds; marks are [second, name].
-const vids=[['northern-lights','Northern Lights',[[6,'On the Water'],[13,'Favourite Part']]],['forest-lake','Forest Lake',[[3,'Golden Hour'],[11,'On the Water']]],['purple-wave','Evening Waves',[[5,'Golden Hour'],[14,'Favourite Part']]],['misty-lake','Misty Lake',[[4,'On the Water'],[12,'Favourite Part']]],['tent','Weekend Away',[[9,'Golden Hour']]]],
-names=['Favourite Part','Golden Hour','On the Water'],
-list=n=>vids.flatMap((v,i)=>v[2].filter(m=>m[1]===n).map(m=>[i,m[0]])),
-icon=p=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${p?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4l13 8-13 8z"/>'}</svg>`,
-clock=s=>'0:'+String(Math.floor(s)).padStart(2,'0');
-let name=names[0],at=0,sec=0,on=false,last=0;
-$('stage').insertAdjacentHTML('afterbegin',vids.map((v,i)=>`<img src="img/${v[0]}.webp" alt=""${i?' loading="lazy"':''}>`).join(''));
-$('names').innerHTML=names.map(n=>`<button>${n}<small>${list(n).length}</small></button>`).join('');
-const imgs=[...$('stage').querySelectorAll(':scope>img')],btns=[...$('names').children];
-const time=()=>{const [v,s]=list(name)[at];$('bar').firstChild.style.width=(s+sec)*5+'%'};
-const show=()=>{const l=list(name),[v,s]=l[at];
- imgs.forEach((e,i)=>e.classList.toggle('on',i===v));btns.forEach((b,i)=>b.setAttribute('aria-pressed',names[i]===name));
- $('what').textContent=name;$('where').textContent=`${at+1} of ${l.length} · ${vids[v][1]}, from ${clock(s)}`;
- $('bar').innerHTML='<i></i>'+vids[v][2].map(m=>`<u class="${m[1]===name?'hit':''}" style="left:${m[0]*5}%"></u>`).join('');time()};
-const run=p=>{on=p;$('demo').classList.toggle('go',p);$('play').innerHTML=icon(p);$('play').setAttribute('aria-label',p?'Pause':'Play');if(p){last=performance.now();requestAnimationFrame(tick)}};
-const tick=t=>{if(!on)return;sec+=Math.max(0,Math.min(t-last,100))/1000;last=t;if(sec>=4){sec=0;at++;if(at>=list(name).length){at=0;show();run(false);return}show()}time();requestAnimationFrame(tick)};
-$('play').onclick=()=>run(!on);
-btns.forEach((b,i)=>b.onclick=()=>{name=names[i];at=0;sec=0;show();if(!on)run(true)});
-show();run(false);
+const $=i=>document.getElementById(i),all=(s,e=document)=>[...e.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
+const seen=(e,f,o=.45)=>{const io=new IntersectionObserver(l=>l.forEach(x=>f(x.isIntersecting)),{threshold:o});io.observe(e)};
+// The sun: one picture seen through the icon, setting as the page scrolls.
+all('[data-sun]').forEach(e=>e.innerHTML=['balloon','dog-sea','northern-lights','cat','forest-lake'].map(n=>`<img src="img/w-${n}.webp" alt="">`).join(''));
+if(!calm){let due=false;addEventListener('scroll',()=>{if(due)return;due=true;requestAnimationFrame(()=>{due=false;$('sun').style.transform=`translateY(${Math.min(1,Math.max(0,(scrollY-innerHeight*.12)/(innerHeight*.62)))*101}%)`})},{passive:true})}
+// Scenes: marks are [cell, name]; a cell is two seconds.
+const vids=[['At the beach','dog-sea',[[2,0],[5,1],[8,0]]],['Sunday in bed','cat',[[4,0]]],['Up north','northern-lights',[[3,1]]],['The lake','forest-lake',[[1,2],[7,1]]],['Balloon morning','balloon',[[5,2],[8,2]]]],names=['Funny Bits','Show Mum','Golden Hour'];
+const spot=(v,c)=>`background-image:url(img/w-${vids[v][1]}.webp);background-position:${c*11}% ${40+v*4}%`,sec=c=>'0:'+String(c*2).padStart(2,'0');
+$('names').innerHTML=names.map(n=>`<button>${n}</button>`).join('');
+$('strips').innerHTML=vids.map((v,i)=>`<div class="strip"><span>${v[0]}</span>${Array.from({length:10},(_,c)=>`<i style="${spot(i,c)}"></i>`).join('')}</div>`).join('');
+$('reel').innerHTML='<div class="shot"><b></b><em></em><u></u></div>'.repeat(3);
+const btn=all('button',$('names')),rows=all('.strip').map(r=>all('i',r)),shots=all('.shot');let run=0,cut=false;
+const picks=n=>vids.flatMap((v,i)=>v[2].filter(m=>m[1]===n).map(m=>[i,m[0]]));
+const fill=(s,[v,c])=>{s.children[0].style.cssText=spot(v,c);s.children[1].textContent=sec(c)};
+const mark=n=>{btn.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));rows.flat().forEach(i=>i.className='');picks(n).forEach(([v,c])=>rows[v][c].className='m')};
+const pick=async n=>{const me=++run,l=picks(n);all('.fly').forEach(e=>e.remove());shots.forEach(s=>s.classList.remove('on'));mark(n);
+ if(calm)return l.forEach((p,i)=>fill(shots[i],p));
+ shots.forEach(s=>{s.children[0].style.cssText='';s.children[1].textContent=''});await wait(350);
+ await Promise.all(l.map(async(p,i)=>{await wait(i*170);if(me!==run)return;const box=$('cut').getBoundingClientRect(),a=rows[p[0]][p[1]].getBoundingClientRect(),b=shots[i].getBoundingClientRect(),f=document.createElement('div');
+  f.className='fly';f.style.cssText=spot(...p)+`;left:${b.left-box.left}px;top:${b.top-box.top}px;width:${b.width}px;height:${b.height}px`;$('cut').append(f);
+  const from=`translate(${a.left-b.left+(a.width-b.width)/2}px,${a.top-b.top+(a.height-b.height)/2}px) scale(${a.width/b.width},${a.height/b.height})`;
+  await f.animate([{transform:from},{transform:'translate(0,-18px) rotate(-3deg) scale(1.03)',offset:.8},{transform:'none'}],{duration:850,easing:'cubic-bezier(.5,0,.2,1)'}).finished.catch(()=>{});f.remove();if(me===run)fill(shots[i],p)}));
+ for(const s of shots){if(me!==run)return;s.classList.add('on');await wait(2600);s.classList.remove('on')}};
+btn.forEach((b,i)=>b.onclick=()=>{cut=true;pick(i)});mark(0);picks(0).forEach((p,i)=>fill(shots[i],p));
+seen($('strips'),v=>{if(v&&!cut){cut=true;pick(0)}},.6);
+// Static
+const c=$('noise').getContext('2d'),d=c.createImageData(200,200);for(let i=0;i<d.data.length;i+=4){d.data[i]=Math.random()*256;d.data[i+1]=Math.random()*256;d.data[i+2]=Math.random()*256;d.data[i+3]=255}c.putImageData(d,0,0);
+const mix=v=>{$('noise').style.clipPath=`inset(0 0 0 ${v}%)`;$('edge').style.left=v+'%'};let held=false;$('mix').oninput=e=>{held=true;mix(e.target.value)};mix(55);
+seen($('photo'),v=>{if(!v||held||calm)return;const t0=performance.now(),go=t=>{const k=(t-t0)/3200;if(held)return;const x=k>=1?55:55+Math.sin(k*Math.PI*2)*40;mix(x);$('mix').value=x;if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)});
+// Save Space
+$('lift').innerHTML=['dog-sea','balloon','northern-lights','cat','forest-lake','tent','purple-wave','skyline'].map((n,i)=>`<div style="--i:${i}"><img class="keep" src="img/s-${n}.webp" alt=""><img class="go" src="img/s-${n}.webp" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 10.5 4.3 4.3 0 0 1 17.500 19Z"/></svg></div>`).join('');
+let moved=false;const space=on=>{moved=on;$('space').classList.toggle('off',on);$('move').setAttribute('aria-pressed',on);$('move').textContent=on?'Bring them back':'Save Space';$('said').textContent=on?'Still eight videos to watch. Only small previews are left on the iPhone.':'Eight videos, all on the iPhone.'};let once=false;
+$('move').onclick=()=>{once=true;space(!moved)};seen($('lift'),v=>{if(v&&!once&&!calm){once=true;setTimeout(()=>space(true),700)}},.8);
+// Pop-ups
+const ads=[['You are visitor 1,000,000!','Claim your prize'],['Allow notifications?','You really should'],['Your phone has 47 viruses','It does not'],['Spin the wheel!','Everybody wins'],['Hot deal ends in 00:03','It started again'],['Wait, don’t go!','Please?']];let n=0,k=0;
+const swat=async()=>{const a=ads[k%ads.length],left=k%2,e=document.createElement('div');k++;e.className='pop';e.setAttribute('aria-hidden','true');e.innerHTML=`${a[0]}<small>${a[1]}</small>`;e.style.cssText=`top:${14+(k*23)%58}%;${left?'left':'right'}:-26px`;$('phone').append(e);const x=left?-1:1;
+ if(calm){await wait(900);e.remove();$('n').textContent=++n;return}
+ await e.animate([{transform:`translateX(${x*60}px) scale(.3)`,opacity:0},{transform:`rotate(${x*3}deg) scale(1.06)`,opacity:1,offset:.7},{transform:`rotate(${x*3}deg)`,opacity:1}],{duration:320,easing:'ease-out'}).finished;await wait(420);$('n').textContent=++n;
+ await e.animate([{transform:`rotate(${x*3}deg)`,opacity:1},{transform:`translate(${x*130}px,190px) rotate(${x*70}deg)`,opacity:0}],{duration:480,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}).finished;e.remove()};
+$('more').onclick=swat;let beat;seen($('phone'),v=>{clearInterval(beat);if(v&&!calm)beat=setInterval(()=>{if(n<8&&!document.hidden)swat()},1300)},.3);
+// The number
+const pair=$('pair'),btnA=$('allow');const ask=w=>{pair.classList.toggle('wait',w);btnA.textContent=w?'Allow':'Ask again'};let met=false;ask(false);
+btnA.onclick=()=>{met=true;ask(!pair.classList.contains('wait'))};if(!calm){ask(true);seen(pair,async v=>{if(!v||met)return;await wait(2600);if(!met){met=true;ask(false)}},.5)}
 }</script>
 </body></html>
